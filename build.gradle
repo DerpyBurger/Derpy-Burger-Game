@@ -1,0 +1,39 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'org.derpyburger'
+version = '1.0-SNAPSHOT'
+
+application {
+    mainClass.set('org.derpyburger.Main')
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+
+sourceCompatibility = '17' // or whatever version you're using
+jar {
+    manifest {
+        attributes(
+                'Main-Class': 'org.derpyburger.Main' // Replace with your actual main class
+        )
+    }
+
+    // Include all dependencies in the JAR (optional, for fat JAR)
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+}
